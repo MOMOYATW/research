@@ -28,6 +28,7 @@
       box-shadow: 0 18px 45px rgba(29, 30, 62, .06);
       transition: transform .2s ease, box-shadow .2s ease;
     }
+    .project + .project { margin-top: 20px; }
     .project:hover { transform: translateY(-3px); box-shadow: 0 22px 50px rgba(29, 30, 62, .1); }
     .project span { color: #6656e8; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
     .project h2 { margin: 12px 0 8px; font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.2; }
@@ -38,6 +39,11 @@
   <main>
     <h1>Research</h1>
     <p class="intro">Selected research projects by Davy Tao.</p>
+    <a class="project" href="./chainmo/">
+      <span>ICLR 2027</span>
+      <h2>ChainMo</h2>
+      <p>Chain-Segment Motion Modeling across Arbitrary Skeleton Topologies</p>
+    </a>
     <a class="project" href="./skelmo/">
       <span>ECCV 2026</span>
       <h2>SkelMo</h2>

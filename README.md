@@ -4,6 +4,7 @@ Research project pages published at [research.davytao.me](https://research.davyt
 
 ## Projects
 
+- [ChainMo](https://research.davytao.me/chainmo/) - Chain-Segment Motion Modeling across Arbitrary Skeleton Topologies
 - [SkelMo](https://research.davytao.me/skelmo/) - Universal Skeletal Motion Generation for 3D Rigged Shapes
 
 ## Local preview
@@ -12,7 +13,7 @@ Research project pages published at [research.davytao.me](https://research.davyt
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000/skelmo/`.
+Then open `http://localhost:8000/` and select a project.
 
 ## Deployment
 

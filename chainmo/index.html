@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Ye Tao, Yuxin Yao, Kendong Liu, Dapeng Wu, Junhui Hou">
+  <link rel="canonical" href="https://research.davytao.me/chainmo/">
+  <meta name="description" content="ChainMo separates shared chain-segment motion modeling from target-rig-specific rotation realization across arbitrary skeleton topologies.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="ChainMo: Chain-Segment Motion Modeling across Arbitrary Skeleton Topologies">
+  <meta property="og:description" content="Motion generation across heterogeneous articulated characters using chain-segment tokens and a target-rig-conditioned rotation decoder.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://research.davytao.me/chainmo/">
+  <meta property="og:image" content="https://research.davytao.me/chainmo/assets/posters/chainmo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>ChainMo: Chain-Segment Motion Modeling across Arbitrary Skeleton Topologies</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="vendor/morphany3d/fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/morphany3d/fonts/bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=iclr-2027">
+  <script src="data.js?v=typography-v1" defer></script>
+  <script src="script.js?v=human-autoplay-v1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main">
+    <header class="paper-header container" id="top">
+      <h1 id="title"><span class="project-name">ChainMo:</span> <span class="title-term">Chain-Segment</span> Motion Modeling across Arbitrary Skeleton Topologies</h1>
+      <p class="authors"><a href="https://davytao.me/">Ye Tao</a>, <span>Yuxin Yao</span>, <span>Kendong Liu</span>, <span>Dapeng Wu</span>, <span>Junhui Hou</span></p>
+      <p class="affiliation">City University of Hong Kong</p>
+      <p class="venue">ICLR 2027</p>
+      <nav class="paper-links" aria-label="Paper resources">
+        <a href="https://openreview.net/forum?id=xkVuywbGkJ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H5V2h1M14 2v6h5M9 12h6m-6 4h6"/></svg>Paper</a>
+        <a href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor"/></svg>Video</a>
+        <a href="#citation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H7a2 2 0 0 0-2 2v4q0 3-3 3 3 0 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4q0 3 3 3-3 0-3 3v4a2 2 0 0 1-2 2h-2"/></svg>BibTeX</a>
+      </nav>
+    </header>
+
+    <section class="case-showcase container" id="overview" aria-label="Generation examples" aria-roledescription="carousel" tabindex="0">
+      <p class="showcase-description"><span class="showcase-signature"><strong>ChainMo</strong></span> generates <strong>articulated motion across arbitrary skeleton topologies</strong> using shared chain-segment tokens and a target-rig-conditioned decoder that produces <strong>animation-ready local joint rotations</strong>.</p>
+      <div id="hero-mount"><div class="empty-state">Motion previews are being prepared.</div></div>
+    </section>
+
+    <section class="project-video container" id="video" aria-labelledby="video-title">
+      <h2 id="video-title">Video</h2>
+      <video controls playsinline preload="none" width="1920" height="1080" poster="assets/posters/chainmo.jpg" aria-label="ChainMo project video, 90 seconds">
+        <source src="assets/videos/chainmo.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="zh-Hant" label="繁體中文" src="assets/videos/chainmo.zh-Hant.vtt">
+        <a href="assets/videos/chainmo.mp4">Watch the ChainMo video</a>
+      </video>
+    </section>
+
+    <section class="abstract-section paper-section" id="abstract" aria-labelledby="abstract-title">
+      <div class="container">
+        <h2 id="abstract-title">Abstract</h2>
+        <div class="abstract-copy"><p>Generating motion for articulated characters with diverse skeleton topologies remains challenging because existing motion representations are often tightly coupled to the skeletal structures on which they are defined. Position-based representations are relatively flexible across skeletons, but remain sensitive to rig discretization, as the same articulated chain may contain different numbers of joints across rigs. Moreover, converting generated joint trajectories into animation-ready local rotations requires inverse kinematics, introducing ambiguities in under-constrained degrees of freedom such as bone twist. Directly modeling local rotations avoids this post-processing ambiguity, but further entangles motion generation with rig-specific kinematics and local rotation conventions. We address these limitations with <strong>ChainMo</strong>, a unified framework that separates shared motion modeling from target-rig-specific rotation realization. ChainMo represents motion using a dedicated root token and a variable set of disjoint, non-branching kinematic chain-segment tokens, forming a shared motion abstraction that is robust to variations in within-chain joint resolution. A target-rig-conditioned decoder realizes the abstract motion as coherent local joint rotations without relying on external inverse kinematics. For motion generation, we further introduce a flow-matching model with global spatiotemporal attention over the variable set of chain-segment tokens, enabling shared generative modeling across heterogeneous articulated characters. Extensive experiments on characters with diverse and previously unseen skeletons demonstrate strong generalization across kinematic structures and rig resolutions, accurate reconstruction of local joint rotations, and effective generative modeling in the learned chain-segment latent space.</p></div>
+      </div>
+    </section>
+
+    <section class="paper-section container method-section" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">Method Overview</h2>
+      <p class="section-intro">ChainMo separates shared motion modeling from target-rig-specific rotation realization.</p>
+      <figure class="method-figure">
+        <a class="method-image-link" href="assets/figures/method.webp" target="_blank" rel="noopener" aria-label="View the ChainMo pipeline at full resolution (opens in a new tab)"><img class="method-image" src="assets/figures/method.webp" width="2200" height="963" loading="lazy" decoding="async" alt="ChainMo encodes articulated motion into a root token and variable chain-segment tokens, models their dynamics with conditional spatiotemporal flow matching, and decodes local rotations conditioned on a target rig."></a>
+        <figcaption><p><strong>Pipeline overview.</strong> A dedicated root token and a variable set of disjoint, non-branching chain-segment tokens represent shared motion dynamics. Global spatiotemporal flow matching generates motion latents, and a target-rig-conditioned decoder realizes them as local joint rotations without external inverse kinematics.</p><a class="figure-full-size" href="assets/figures/method.webp" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4M7 7l-4-4m10 4 4-4M7 13l-4 4m10-4 4 4"/></svg>Full resolution</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="paper-section container results-section" id="comparisons" aria-labelledby="comparisons-title">
+      <h2 id="comparisons-title">Qualitative Comparisons</h2>
+      <p class="section-intro">Generated motions under the same text prompt. Each method is paired with surface normals and recent endpoint trajectories.</p>
+      <div id="comparison-mount"></div>
+    </section>
+
+    <section class="paper-section container results-section" id="applications" aria-labelledby="applications-title">
+      <h2 id="applications-title">Applications</h2>
+      <div id="video-section" class="comparison-section application-block">
+        <div class="comparison-heading"><h3><span class="comparison-title-text">Video-Conditioned Motion</span></h3></div>
+        <p class="comparison-description">Given a text prompt and an input video, ChainMo generates a motion sequence. Each example shows the input video, generated surface, and world-space normals with endpoint trajectories.</p>
+        <div id="video-mount"></div>
+      </div>
+      <div id="transfer-section" class="comparison-section application-block">
+        <div class="comparison-heading"><h3><span class="comparison-title-text">Cross-Skeleton Latent Transfer</span></h3></div>
+        <p class="comparison-description">Motion latents are transferred using manually specified semantic correspondences between chain segments and decoded on the target skeleton.</p>
+        <div id="transfer-mount"></div>
+      </div>
+      <div id="human-section" class="comparison-section application-block" hidden>
+        <div class="comparison-heading"><h3><span class="comparison-title-text">HumanML3D</span></h3></div>
+        <p class="comparison-description">Text-conditioned human motion generation on HumanML3D. Each sequence is shown from four viewpoints with its input prompt.</p>
+        <div id="human-mount" class="human-grid"></div>
+      </div>
+    </section>
+
+    <section class="paper-section container resources-section" id="resources" aria-labelledby="citation">
+      <h2 id="citation">BibTeX</h2>
+      <pre><code>@inproceedings{tao2027chainmo,
+  title     = {{ChainMo}: Chain-Segment Motion Modeling across Arbitrary Skeleton Topologies},
+  author    = {Ye Tao and Yuxin Yao and Kendong Liu and Dapeng Wu and Junhui Hou},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=xkVuywbGkJ}
+}</code></pre>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><p>ChainMo · ICLR 2027</p><a class="footer-top" href="#top">Back to top<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></a></div></footer>
+  <noscript><p class="noscript-note">Enable JavaScript to browse the motion galleries. The abstract and method figures remain available above.</p></noscript>
+</body>
+</html>
