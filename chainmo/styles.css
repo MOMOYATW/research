@@ -93,6 +93,7 @@ h3 { font-size: 24px; line-height: 1.35; color: var(--heading-color); }
 .authors a { text-decoration: none; }
 .authors a:hover { text-decoration: underline; }
 .affiliation { margin-top: 4px; color: var(--muted); font-size: 19px; }
+.affiliation span { white-space: nowrap; }
 .corresponding { color: var(--muted); font-size: 15px; margin-bottom: 4px; }
 .paper-header sup { color: var(--accent); font-size: .75em; line-height: 0; }
 .venue { color: var(--accent); font-size: 19px; font-weight: 700; }

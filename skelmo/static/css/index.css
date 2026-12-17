@@ -74,6 +74,7 @@ body {
 .publication-authors { line-height: 1.85; }
 .author-block { display: inline-block; margin: 0 .18rem; }
 .affiliation { color: var(--muted); }
+.affiliation span { white-space: nowrap; }
 .corresponding { margin-top: .25rem; color: #8b8ea0; font-size: .82rem; }
 .publication-links { margin-top: 1.5rem; }
 .link-block { display: inline-block; margin: .25rem .16rem; }
